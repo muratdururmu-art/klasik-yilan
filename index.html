@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>KLASİK YILAN</title>
+    <!-- Retro Piksel Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <style>
+        /* --- TEMA DEĞİŞKENLERİ --- */
+        :root {
+            /* Varsayılan: Klasik Nokia 3310 LCD Teması */
+            --body-bg: #1e242b;
+            --device-bg: #364150;
+            --device-border: #232b35;
+            --device-highlight: #4c5a6e;
+            --bezel-bg: #262e38;
+            --lcd-bg: #9bbc0f;
+            --lcd-bg-dark: #8bac0f;
+            --lcd-pixel: #0f380f;
+            --lcd-pixel-dim: rgba(15, 56, 15, 0.2);
+            --lcd-grid: rgba(15, 56, 15, 0.06);
+            --btn-bg: #2a333e;
+            --btn-border: #1b222a;
+            --btn-text: #d8e2dc;
+            --btn-active: #1c232b;
+            --accent-text: #9bbc0f;
+        }
+
+        [data-theme="arcade"] {
+            /* İkincil: Retro Karanlık Arcade Teması */
+            --body-bg: #05070a;
+            --device-bg: #12161f;
+            --device-border: #090b10;
+            --device-highlight: #212838;
+            --bezel-bg: #0a0d12;
+            --lcd-bg: #0b110d;
+            --lcd-bg-dark: #070c08;
+            --lcd-pixel: #39ff14;
+            --lcd-pixel-dim: rgba(57, 255, 20, 0.22);
+            --lcd-grid: rgba(57, 255, 20, 0.05);
+            --btn-bg: #1a202c;
+            --btn-border: #0d1117;
+            --btn-text: #39ff14;
+            --btn-active: #0f141c;
+            --accent-text: #39ff14;
+        }
+
+        /* --- GENEL SIFIRLAMA VE MOBİL KİLİDİ --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100dvh;
+            overflow: hidden;
+            background-color: var(--body-bg);
+            font-family: 'Press Start 2P', 'Courier New', Courier, monospace;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            touch-action: none;
+            transition: background-color 0.25s ease;
+        }
+
+        /* --- EL KONSOLU / TELEFON ÇERÇEVESİ --- */
+        .handheld-device {
+            width: min(96vw, 440px);
+            height: min(94dvh, 540px);
+            background: linear-gradient(145deg, var(--device-highlight) 0%, var(--device-bg) 18%, var(--device-bg) 85%, var(--device-border) 100%);
+            border: 3px solid var(--device-border);
+            border-radius: 28px;
+            padding: 14px 16px 16px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow:
+                0 18px 40px rgba(0, 0, 0, 0.55),
+                inset 0 2px 3px rgba(255, 255, 255, 0.12);
+            position: relative;
+        }
+
+        /* Üst Hoparlör ve Başlık Çubuğu */
+        .device-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            padding: 0 4px;
+        }
+
+        .brand-title {
+            font-size: clamp(10px, 2.8vw, 13px);
+            color: var(--btn-text);
+            letter-spacing: 1px;
+            text-shadow: 0 2px 2px rgba(0, 0, 0, 0.5);
+        }
+
+        .top-actions {
+            display: flex;
+            gap: 6px;
+        }
+
+        .mini-btn {
+            background: var(--btn-bg);
+            color: var(--btn-text);
+            border: 2px solid var(--btn-border);
+            border-radius: 8px;
+            padding: 6px 8px;
+            font-family: inherit;
+            font-size: 9px;
+            cursor: pointer;
+            box-shadow: 0 3px 0 var(--btn-border);
+            transition: transform 0.08s ease, box-shadow 0.08s ease;
+            touch-action: none;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .mini-btn:active, .mini-btn.pressed {
+            transform: translateY(2px);
+            box-shadow: 0 1px 0 var(--btn-border);
+            background: var(--btn-active);
+        }
+
+        /* --- LCD EKRAN ÇERÇEVESİ --- */
+        .screen-bezel {
+            background-color: var(--bezel-bg);
+            border-radius: 14px;
+            padding: 10px;
+            box-shadow:
+                inset 0 3px 8px rgba(0, 0, 0, 0.65),
+                0 1px 0 rgba(255, 255, 255, 0.08);
+            display: flex;
+            flex-direction: column;
+            flex: 1 1 auto;
+            min-height: 0;
+        }
+
+        .lcd-screen {
+            background-color: var(--lcd-bg);
+            border: 3px solid var(--lcd-pixel);
+            border-radius: 6px;
+            display: flex;
+            flex-direction: column;
+            flex: 1 1 auto;
+            min-height: 0;
+            position: relative;
+            overflow: hidden;
+            /* Hafif LCD piksel ızgara dokusu */
+            background-image:
+                linear-gradient(var(--lcd-grid) 1px, transparent 1px),
+                linear-gradient(90deg, var(--lcd-grid) 1px, transparent 1px);
+            background-size: 4px 4px;
+            box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.18);
+        }
+
+        /* --- HUD (SKOR, REKOR, BONUS ÇUBUĞU) --- */
+        .lcd-hud {
+            display: flex;
+            flex-direction: column;
+            padding: 6px 8px 5px;
+            border-bottom: 2px solid var(--lcd-pixel);
+            background-color: var(--lcd-bg-dark);
+            color: var(--lcd-pixel);
+            gap: 4px;
+            flex-shrink: 0;
+        }
+
+        .hud-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: clamp(9px, 2.5vw, 11px);
+        }
+
+        .bonus-bar-wrap {
+            height: 6px;
+            width: 100%;
+            border: 1px solid var(--lcd-pixel);
+            background: transparent;
+            display: none;
+            padding: 1px;
+        }
+
+        .bonus-bar-wrap.active {
+            display: block;
+        }
+
+        .bonus-bar-fill {
+            height: 100%;
+            width: 100%;
+            background-color: var(--lcd-pixel);
+            transition: width 0.05s linear;
+        }
+
+        /* --- OYUN TUVALİ --- */
+        .canvas-container {
+            position: relative;
+            flex: 1 1 auto;
+            min-height: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4px;
+            touch-action: none;
+        }
+
+        canvas {
+            display: block;
+            image-rendering: pixelated;
+            image-rendering: crisp-edges;
+            touch-action: none;
+        }
+
+        /* --- EKRAN ÜSTÜ MENÜ / DURAKLAT / OYUN BİTTİ KATMANI --- */
+        .lcd-overlay {
+            position: absolute;
+            inset: 0;
+            background-color: var(--lcd-bg);
+            background-image:
+                linear-gradient(var(--lcd-grid) 1px, transparent 1px),
+                linear-gradient(90deg, var(--lcd-grid) 1px, transparent 1px);
+            background-size: 4px 4px;
+            color: var(--lcd-pixel);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 12px;
+            text-align: center;
+            z-index: 10;
+            gap: 10px;
+        }
+
+        .lcd-overlay.hidden {
+            display: none;
+        }
+
+        .overlay-title {
+            font-size: clamp(14px, 4.2vw, 18px);
+            line-height: 1.4;
+            margin-bottom: 2px;
+        }
+
+        .overlay-subtitle {
+            font-size: clamp(8px, 2.4vw, 10px);
+            line-height: 1.5;
+            opacity: 0.9;
+        }
+
+        .settings-box {
+            width: 100%;
+            max-width: 280px;
+            border: 2px solid var(--lcd-pixel);
+            padding: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            background: var(--lcd-bg-dark);
+        }
+
+        .setting-row {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            align-items: center;
+        }
+
+        .setting-label {
+            font-size: 8px;
+        }
+
+        .setting-options {
+            display: flex;
+            gap: 4px;
+            width: 100%;
+            justify-content: center;
+        }
+
+        .opt-btn {
+            flex: 1;
+            background: transparent;
+            color: var(--lcd-pixel);
+            border: 2px solid var(--lcd-pixel);
+            padding: 5px 3px;
+            font-family: inherit;
+            font-size: 8px;
+            cursor: pointer;
+            touch-action: none;
+        }
+
+        .opt-btn.selected {
+            background: var(--lcd-pixel);
+            color: var(--lcd-bg);
+        }
+
+        .lcd-primary-btn {
+            background: var(--lcd-pixel);
+            color: var(--lcd-bg);
+            border: 2px solid var(--lcd-pixel);
+            padding: 10px 18px;
+            font-family: inherit;
+            font-size: clamp(10px, 3vw, 12px);
+            cursor: pointer;
+            margin-top: 2px;
+            touch-action: none;
+        }
+
+        .lcd-primary-btn:active {
+            opacity: 0.8;
+            transform: scale(0.97);
+        }
+
+        .final-score-box {
+            border: 2px dashed var(--lcd-pixel);
+            padding: 8px 14px;
+            font-size: 10px;
+            line-height: 1.8;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="handheld-device">
+        <!-- Üst Bar: Başlık, Duraklat, Tema ve Ses -->
+        <div class="device-top">
+            <div class="brand-title">KLASİK YILAN</div>
+            <div class="top-actions">
+                <button id="pauseBtn" class="mini-btn" aria-label="Duraklat">DUR</button>
+                <button id="themeBtn" class="mini-btn" aria-label="Tema Değiştir">TEMA</button>
+                <button id="soundBtn" class="mini-btn" aria-label="Sesi Aç/Kapat">SES: AÇIK</button>
+            </div>
+        </div>
+
+        <!-- LCD Ekran -->
+        <div class="screen-bezel">
+            <div class="lcd-screen">
+                <!-- HUD -->
+                <div class="lcd-hud">
+                    <div class="hud-row">
+                        <span>SKOR:<span id="scoreVal">0000</span></span>
+                        <span>REKOR:<span id="highScoreVal">0000</span></span>
+                    </div>
+                    <div id="bonusBarWrap" class="bonus-bar-wrap" aria-label="Bonus Süresi">
+                        <div id="bonusBarFill" class="bonus-bar-fill"></div>
+                    </div>
+                </div>
+
+                <!-- Oyun Tuvali ve Katmanlar -->
+                <div id="canvasContainer" class="canvas-container">
+                    <canvas id="gameCanvas"></canvas>
+
+                    <!-- Başlangıç / Duraklat / Oyun Bitti Katmanı -->
+                    <div id="overlay" class="lcd-overlay">
+                        <div id="overlayTitle" class="overlay-title">KLASİK YILAN</div>
+                        <div id="overlaySubtitle" class="overlay-subtitle">NOKIA 3310 NOSTALJİSİ</div>
+
+                        <div id="finalScoreBox" class="final-score-box" style="display: none;">
+                            <div>SKOR: <span id="finalScore">0</span></div>
+                            <div>REKOR: <span id="finalHighScore">0</span></div>
+                        </div>
+
+                        <!-- Ayarlar (Menü ve Duraklat ekranında görünür) -->
+                        <div id="settingsBox" class="settings-box">
+                            <div class="setting-row">
+                                <span class="setting-label">HIZ</span>
+                                <div class="setting-options" id="speedOptions">
+                                    <button class="opt-btn" data-speed="slow">YAVAŞ</button>
+                                    <button class="opt-btn selected" data-speed="classic">KLASİK</button>
+                                    <button class="opt-btn" data-speed="fast">HIZLI</button>
+                                </div>
+                            </div>
+                            <div class="setting-row">
+                                <span class="setting-label">DUVAR</span>
+                                <div class="setting-options" id="wallOptions">
+                                    <button class="opt-btn selected" data-wall="solid">AÇIK</button>
+                                    <button class="opt-btn" data-wall="wrap">GEÇİŞLİ</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button id="primaryActionBtn" class="lcd-primary-btn">BAŞLA</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * KLASİK YILAN - Nokia 3310 Nostaljik Yılan Oyunu
+         * Tek dosya, yüksek DPI canvas, yön kuyruğu, Web Audio 8-bit sesler, mobil uyumlu.
+         */
+        (function () {
+            'use strict';
+
+            // --- MOBİL YAKINLAŞTIRMA (ZOOM) ENGELLEME ---
+            document.addEventListener('gesturestart', (e) => e.preventDefault(), { passive: false });
+            document.addEventListener('gesturechange', (e) => e.preventDefault(), { passive: false });
+            document.addEventListener('gestureend', (e) => e.preventDefault(), { passive: false });
+
+            let lastTouchEnd = 0;
+            document.addEventListener('touchend', (e) => {
+                const now = Date.now();
+                if (now - lastTouchEnd <= 300) {
+                    e.preventDefault();
+                }
+                lastTouchEnd = now;
+            }, { passive: false });
+
+            // --- DOM ELEMANLARI ---
+            const canvas = document.getElementById('gameCanvas');
+            const ctx = canvas.getContext('2d');
+            const canvasContainer = document.getElementById('canvasContainer');
+
+            const scoreVal = document.getElementById('scoreVal');
+            const highScoreVal = document.getElementById('highScoreVal');
+            const bonusBarWrap = document.getElementById('bonusBarWrap');
+            const bonusBarFill = document.getElementById('bonusBarFill');
+
+            const overlay = document.getElementById('overlay');
+            const overlayTitle = document.getElementById('overlayTitle');
+            const overlaySubtitle = document.getElementById('overlaySubtitle');
+            const finalScoreBox = document.getElementById('finalScoreBox');
+            const finalScoreEl = document.getElementById('finalScore');
+            const finalHighScoreEl = document.getElementById('finalHighScore');
+            const settingsBox = document.getElementById('settingsBox');
+            const primaryActionBtn = document.getElementById('primaryActionBtn');
+
+            const pauseBtn = document.getElementById('pauseBtn');
+            const themeBtn = document.getElementById('themeBtn');
+            const soundBtn = document.getElementById('soundBtn');
+            const speedButtons = document.querySelectorAll('#speedOptions .opt-btn');
+            const wallButtons = document.querySelectorAll('#wallOptions .opt-btn');
+
+            // --- OYUN SABİTLERİ ---
+            const GRID_COLS = 20;
+            const GRID_ROWS = 20;
+            const SPEEDS = {
+                slow: 165,
+                classic: 115,
+                fast: 75
+            };
+            const BONUS_DURATION_MS = 6500;
+            const STORAGE_KEY_HIGHSCORE = 'klasik_yilan_rekor_v1';
+            const STORAGE_KEY_THEME = 'klasik_yilan_tema_v1';
+
+            const STATES = {
+                MENU: 'MENU',
+                PLAYING: 'PLAYING',
+                PAUSED: 'PAUSED',
+                GAMEOVER: 'GAMEOVER'
+            };
+
+            const DIRECTIONS = {
+                UP:    { x: 0, y: -1 },
+                DOWN:  { x: 0, y: 1 },
+                LEFT:  { x: -1, y: 0 },
+                RIGHT: { x: 1, y: 0 }
+            };
+
+            // --- OYUN DURUMU ---
+            let gameState = STATES.MENU;
+            let snake = [];
+            let currentDir = DIRECTIONS.RIGHT;
+            let dirQueue = []; // En fazla 2 yön değişimi tutar
+            let food = null;
+            let bonusFood = null;
+            let bonusExpireTime = 0;
+            let foodsEaten = 0;
+            let score = 0;
+            let highScore = 0;
+
+            let speedSetting = 'classic';
+            let wallMode = 'solid'; // 'solid' (Açık) | 'wrap' (Geçişli)
+            let soundEnabled = true;
+            let currentTheme = 'nokia';
+
+            let lastTickTime = 0;
+            let cellSize = 16;
+            let animationFrameId = null;
+
+            // --- WEB AUDIO API (8-BIT RETRO SESLER) ---
+            let audioCtx = null;
+
+            function initAudio() {
+                if (!audioCtx) {
+                    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                    if (AudioContextClass) {
+                        audioCtx = new AudioContextClass();
+                    }
+                }
+                if (audioCtx && audioCtx.state === 'suspended') {
+                    audioCtx.resume().catch(() => {});
+                }
+            }
+
+            function playTone(freq, duration, type = 'square', volume = 0.08, delay = 0) {
+                if (!soundEnabled) return;
+                try {
+                    initAudio();
+                    if (!audioCtx) return;
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = type;
+                    osc.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
+
+                    gain.gain.setValueAtTime(volume, audioCtx.currentTime + delay);
+                    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + duration);
+
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+
+                    osc.start(audioCtx.currentTime + delay);
+                    osc.stop(audioCtx.currentTime + delay + duration);
+                } catch (err) {
+                    // Ses hatası oyunu engellememeli
+                }
+            }
+
+            const SFX = {
+                eat: () => {
+                    playTone(587.33, 0.07, 'square', 0.07, 0);
+                    playTone(880, 0.09, 'square', 0.07, 0.06);
+                },
+                bonus: () => {
+                    playTone(523.25, 0.07, 'square', 0.08, 0);
+                    playTone(659.25, 0.07, 'square', 0.08, 0.07);
+                    playTone(783.99, 0.07, 'square', 0.08, 0.14);
+                    playTone(1046.5, 0.14, 'square', 0.08, 0.21);
+                },
+                gameOver: () => {
+                    playTone(330, 0.14, 'sawtooth', 0.08, 0);
+                    playTone(261.63, 0.14, 'sawtooth', 0.08, 0.14);
+                    playTone(196, 0.28, 'sawtooth', 0.08, 0.28);
+                },
+                click: () => {
+                    playTone(440, 0.035, 'square', 0.04, 0);
+                }
+            };
+
+            // --- LOCALSTORAGE İŞLEMLERİ ---
+            function loadSavedData() {
+                try {
+                    const savedHigh = parseInt(localStorage.getItem(STORAGE_KEY_HIGHSCORE), 10);
+                    if (!isNaN(savedHigh) && savedHigh > 0) {
+                        highScore = savedHigh;
+                    }
+                    const savedTheme = localStorage.getItem(STORAGE_KEY_THEME);
+                    if (savedTheme === 'arcade' || savedTheme === 'nokia') {
+                        applyTheme(savedTheme);
+                    }
+                } catch (e) {
+                    // localStorage erişim kısıtlıysa sessizce geç
+                }
+                updateHUD();
+            }
+
+            function saveHighScore() {
+                try {
+                    localStorage.setItem(STORAGE_KEY_HIGHSCORE, String(highScore));
+                } catch (e) {}
+            }
+
+            function applyTheme(theme) {
+                currentTheme = theme;
+                if (theme === 'arcade') {
+                    document.documentElement.setAttribute('data-theme', 'arcade');
+                } else {
+                    document.documentElement.removeAttribute('data-theme');
+                }
+                try {
+                    localStorage.setItem(STORAGE_KEY_THEME, theme);
+                } catch (e) {}
+                draw();
+            }
+
+            // --- CANVAS BOYUTLANDIRMA (HIGH-DPI) ---
+            function resizeCanvas() {
+                const rect = canvasContainer.getBoundingClientRect();
+                const availableSize = Math.floor(Math.min(rect.width - 8, rect.height - 8));
+                cellSize = Math.max(8, Math.floor(availableSize / GRID_COLS));
+
+                const logicalWidth = cellSize * GRID_COLS;
+                const logicalHeight = cellSize * GRID_ROWS;
+                const dpr = window.devicePixelRatio || 1;
+
+                canvas.style.width = `${logicalWidth}px`;
+                canvas.style.height = `${logicalHeight}px`;
+                canvas.width = Math.floor(logicalWidth * dpr);
+                canvas.height = Math.floor(logicalHeight * dpr);
+
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                draw();
+            }
+
+            // --- OYUN BAŞLATMA & SIFIRLAMA ---
+            function resetGame() {
+                const startY = Math.floor(GRID_ROWS / 2);
+                const startX = Math.floor(GRID_COLS / 2);
+
+                snake = [
+                    { x: startX, y: startY },
+                    { x: startX - 1, y: startY },
+                    { x: startX - 2, y: startY },
+                    { x: startX - 3, y: startY }
+                ];
+
+                currentDir = DIRECTIONS.RIGHT;
+                dirQueue = [];
+                score = 0;
+                foodsEaten = 0;
+                bonusFood = null;
+                bonusExpireTime = 0;
+                bonusBarWrap.classList.remove('active');
+
+                spawnFood();
+                updateHUD();
+            }
+
+            function isOccupied(x, y) {
+                for (let i = 0; i < snake.length; i++) {
+                    if (snake[i].x === x && snake[i].y === y) return true;
+                }
+                if (food && food.x === x && food.y === y) return true;
+                if (bonusFood && bonusFood.x === x && bonusFood.y === y) return true;
+                return false;
+            }
+
+            function getRandomEmptyCell() {
+                const empty = [];
+                for (let y = 0; y < GRID_ROWS; y++) {
+                    for (let x = 0; x < GRID_COLS; x++) {
+                        if (!isOccupied(x, y)) {
+                            empty.push({ x, y });
+                        }
+                    }
+                }
+                if (empty.length === 0) return null;
+                return empty[Math.floor(Math.random() * empty.length)];
+            }
+
+            function spawnFood() {
+                food = getRandomEmptyCell();
+            }
+
+            function spawnBonusFood() {
+                bonusFood = getRandomEmptyCell();
+                if (bonusFood) {
+                    bonusExpireTime = performance.now() + BONUS_DURATION_MS;
+                    bonusBarWrap.classList.add('active');
+                    bonusBarFill.style.width = '100%';
+                }
+            }
+
+            // --- YÖN KUYRUĞU (INPUT BUFFER) ---
+            function queueDirection(dirKey) {
+                const newDir = DIRECTIONS[dirKey];
+                if (!newDir) return;
+
+                // Eğer menüdeysek yön tuşuyla hemen başlatma, sadece oynarken kuyruğa al
+                if (gameState !== STATES.PLAYING) return;
+
+                const lastPlannedDir = dirQueue.length > 0 ? dirQueue[dirQueue.length - 1] : currentDir;
+
+                // Aynı yön veya 180 derece ters yön engellemesi
+                if (newDir.x === lastPlannedDir.x && newDir.y === lastPlannedDir.y) return;
+                if (newDir.x === -lastPlannedDir.x && newDir.y === -lastPlannedDir.y) return;
+
+                if (dirQueue.length < 2) {
+                    dirQueue.push(newDir);
+                }
+            }
+
+            // --- DURUM YÖNETİMİ ---
+            function setState(newState) {
+                gameState = newState;
+
+                if (newState === STATES.PLAYING) {
+                    overlay.classList.add('hidden');
+                    pauseBtn.textContent = 'DUR';
+                    lastTickTime = performance.now();
+                } else if (newState === STATES.PAUSED) {
+                    overlay.classList.remove('hidden');
+                    overlayTitle.textContent = 'DURAKLATILDI';
+                    overlaySubtitle.textContent = 'DEVAM ETMEK İÇİN BAS';
+                    finalScoreBox.style.display = 'none';
+                    settingsBox.style.display = 'flex';
+                    primaryActionBtn.textContent = 'DEVAM ET';
+                    pauseBtn.textContent = 'DEVAM';
+                } else if (newState === STATES.GAMEOVER) {
+                    overlay.classList.remove('hidden');
+                    overlayTitle.textContent = 'OYUN BİTTİ';
+                    overlaySubtitle.textContent = score >= highScore && score > 0 ? 'YENİ REKOR!' : 'TEKRAR DENE';
+                    finalScoreEl.textContent = score;
+                    finalHighScoreEl.textContent = highScore;
+                    finalScoreBox.style.display = 'block';
+                    settingsBox.style.display = 'flex';
+                    primaryActionBtn.textContent = 'TEKRAR OYNA';
+                    pauseBtn.textContent = 'BAŞLA';
+                    bonusBarWrap.classList.remove('active');
+                } else if (newState === STATES.MENU) {
+                    overlay.classList.remove('hidden');
+                    overlayTitle.textContent = 'KLASİK YILAN';
+                    overlaySubtitle.textContent = 'NOKIA 3310 NOSTALJİSİ';
+                    finalScoreBox.style.display = 'none';
+                    settingsBox.style.display = 'flex';
+                    primaryActionBtn.textContent = 'BAŞLA';
+                    pauseBtn.textContent = 'BAŞLA';
+                }
+            }
+
+            function startOrResumeGame() {
+                SFX.click();
+                if (gameState === STATES.MENU || gameState === STATES.GAMEOVER) {
+                    resetGame();
+                    setState(STATES.PLAYING);
+                } else if (gameState === STATES.PAUSED) {
+                    // Bonus süresini duraklatmadan sonra koru
+                    if (bonusFood) {
+                        bonusExpireTime = performance.now() + (parseFloat(bonusBarFill.style.width) / 100) * BONUS_DURATION_MS;
+                    }
+                    setState(STATES.PLAYING);
+                }
+            }
+
+            function togglePause() {
+                SFX.click();
+                if (gameState === STATES.PLAYING) {
+                    setState(STATES.PAUSED);
+                } else if (gameState === STATES.PAUSED) {
+                    startOrResumeGame();
+                } else if (gameState === STATES.MENU || gameState === STATES.GAMEOVER) {
+                    startOrResumeGame();
+                }
+            }
+
+            // --- OYUN GÜNCELLEME (TICK) ---
+            function update(now) {
+                // Bonus yem süre kontrolü
+                if (bonusFood) {
+                    const remaining = bonusExpireTime - now;
+                    if (remaining <= 0) {
+                        bonusFood = null;
+                        bonusBarWrap.classList.remove('active');
+                    } else {
+                        const pct = Math.max(0, (remaining / BONUS_DURATION_MS) * 100);
+                        bonusBarFill.style.width = `${pct}%`;
+                    }
+                }
+
+                // Kuyruktan sonraki yönü al
+                if (dirQueue.length > 0) {
+                    currentDir = dirQueue.shift();
+                }
+
+                const head = snake[0];
+                let nextX = head.x + currentDir.x;
+                let nextY = head.y + currentDir.y;
+
+                // Duvar kontrolü
+                if (wallMode === 'solid') {
+                    if (nextX < 0 || nextX >= GRID_COLS || nextY < 0 || nextY >= GRID_ROWS) {
+                        triggerGameOver();
+                        return;
+                    }
+                } else {
+                    // Geçişli mod (Wrap around)
+                    if (nextX < 0) nextX = GRID_COLS - 1;
+                    else if (nextX >= GRID_COLS) nextX = 0;
+                    if (nextY < 0) nextY = GRID_ROWS - 1;
+                    else if (nextY >= GRID_ROWS) nextY = 0;
+                }
+
+                // Yemek yeme kontrolü
+                const ateRegular = food && nextX === food.x && nextY === food.y;
+                const ateBonus = bonusFood && nextX === bonusFood.x && nextY === bonusFood.y;
+
+                // Kendi kuyruğuna çarpma kontrolü (yem yemediyse son parça çekileceği için onu hariç tut)
+                const checkLength = (ateRegular || ateBonus) ? snake.length : snake.length - 1;
+                for (let i = 0; i < checkLength; i++) {
+                    if (snake[i].x === nextX && snake[i].y === nextY) {
+                        triggerGameOver();
+                        return;
+                    }
+                }
+
+                // Yeni başı ekle
+                snake.unshift({ x: nextX, y: nextY });
+
+                if (ateRegular) {
+                    score += 10;
+                    foodsEaten++;
+                    SFX.eat();
+                    spawnFood();
+                    // Her 5 normal yemden sonra bonus yem çıkar
+                    if (foodsEaten % 5 === 0 && !bonusFood) {
+                        spawnBonusFood();
+                    }
+                } else if (ateBonus) {
+                    score += 50;
+                    SFX.bonus();
+                    bonusFood = null;
+                    bonusBarWrap.classList.remove('active');
+                } else {
+                    // Yem yemediyse kuyruktan 1 parça eksilt
+                    snake.pop();
+                }
+
+                if (score > highScore) {
+                    highScore = score;
+                    saveHighScore();
+                }
+                updateHUD();
+            }
+
+            function triggerGameOver() {
+                SFX.gameOver();
+                setState(STATES.GAMEOVER);
+            }
+
+            function updateHUD() {
+                scoreVal.textContent = String(score).padStart(4, '0');
+                highScoreVal.textContent = String(highScore).padStart(4, '0');
+            }
+
+            // --- ÇİZİM (RENDER) ---
+            function getThemeColors() {
+                const styles = getComputedStyle(document.documentElement);
+                return {
+                    pixel: styles.getPropertyValue('--lcd-pixel').trim() || '#0f380f',
+                    bg: styles.getPropertyValue('--lcd-bg').trim() || '#9bbc0f',
+                    dim: styles.getPropertyValue('--lcd-pixel-dim').trim() || 'rgba(15,56,15,0.2)'
+                };
+            }
+
+            function draw(now = performance.now()) {
+                const colors = getThemeColors();
+                const width = GRID_COLS * cellSize;
+                const height = GRID_ROWS * cellSize;
+
+                // Tuvali temizle
+                ctx.clearRect(0, 0, width, height);
+
+                // Duvarlı modda çerçeve çiz
+                if (wallMode === 'solid') {
+                    ctx.strokeStyle = colors.pixel;
+                    ctx.lineWidth = 2;
+                    ctx.strokeRect(1, 1, width - 2, height - 2);
+                } else {
+                    ctx.strokeStyle = colors.dim;
+                    ctx.setLineDash([4, 4]);
+                    ctx.lineWidth = 1;
+                    ctx.strokeRect(0.5, 0.5, width - 1, height - 1);
+                    ctx.setLineDash([]);
+                }
+
+                // Normal Yem (Klasik Nokia elma/artı pikseli)
+                if (food) {
+                    const fx = food.x * cellSize;
+                    const fy = food.y * cellSize;
+                    const pad = Math.max(1, Math.floor(cellSize * 0.12));
+                    const s = cellSize - pad * 2;
+                    const third = Math.max(2, Math.floor(s / 3));
+
+                    ctx.fillStyle = colors.pixel;
+                    // Klasik 4 köşeli nokia yem deseni
+                    ctx.fillRect(fx + pad + third, fy + pad, third, third);
+                    ctx.fillRect(fx + pad, fy + pad + third, third, third);
+                    ctx.fillRect(fx + pad + third * 2, fy + pad + third, third, third);
+                    ctx.fillRect(fx + pad + third, fy + pad + third * 2, third, third);
+                }
+
+                // Bonus Yem (Yanıp sönen büyük piksel simgesi)
+                if (bonusFood) {
+                    const blink = Math.floor(now / 150) % 2 === 0;
+                    if (blink) {
+                        const bx = bonusFood.x * cellSize;
+                        const by = bonusFood.y * cellSize;
+                        ctx.fillStyle = colors.pixel;
+                        ctx.fillRect(bx + 1, by + 1, cellSize - 2, cellSize - 2);
+                        ctx.fillStyle = colors.bg;
+                        const inner = Math.max(2, Math.floor(cellSize * 0.3));
+                        ctx.fillRect(bx + inner, by + inner, cellSize - inner * 2, cellSize - inner * 2);
+                        ctx.fillStyle = colors.pixel;
+                        const core = Math.max(2, Math.floor(cellSize * 0.42));
+                        ctx.fillRect(bx + core, by + core, cellSize - core * 2, cellSize - core * 2);
+                    }
+                }
+
+                // Yılan Çizimi
+                for (let i = 0; i < snake.length; i++) {
+                    const seg = snake[i];
+                    const sx = seg.x * cellSize;
+                    const sy = seg.y * cellSize;
+                    const gap = 1;
+
+                    ctx.fillStyle = colors.pixel;
+                    ctx.fillRect(sx + gap, sy + gap, cellSize - gap * 2, cellSize - gap * 2);
+
+                    // Baş kısmına göz ekle
+                    if (i === 0) {
+                        ctx.fillStyle = colors.bg;
+                        const eyeSize = Math.max(2, Math.floor(cellSize * 0.22));
+                        const offset = Math.max(2, Math.floor(cellSize * 0.22));
+
+                        if (currentDir === DIRECTIONS.RIGHT) {
+                            ctx.fillRect(sx + cellSize - offset - eyeSize, sy + offset, eyeSize, eyeSize);
+                            ctx.fillRect(sx + cellSize - offset - eyeSize, sy + cellSize - offset - eyeSize, eyeSize, eyeSize);
+                        } else if (currentDir === DIRECTIONS.LEFT) {
+                            ctx.fillRect(sx + offset, sy + offset, eyeSize, eyeSize);
+                            ctx.fillRect(sx + offset, sy + cellSize - offset - eyeSize, eyeSize, eyeSize);
+                        } else if (currentDir === DIRECTIONS.UP) {
+                            ctx.fillRect(sx + offset, sy + offset, eyeSize, eyeSize);
+                            ctx.fillRect(sx + cellSize - offset - eyeSize, sy + offset, eyeSize, eyeSize);
+                        } else {
+                            ctx.fillRect(sx + offset, sy + cellSize - offset - eyeSize, eyeSize, eyeSize);
+                            ctx.fillRect(sx + cellSize - offset - eyeSize, sy + cellSize - offset - eyeSize, eyeSize, eyeSize);
+                        }
+                    } else if (i === snake.length - 1) {
+                        // Kuyruk ucu biraz daha ince
+                        ctx.fillStyle = colors.bg;
+                        ctx.fillRect(sx + gap, sy + gap, 2, 2);
+                    }
+                }
+            }
+
+            // --- ANA OYUN DÖNGÜSÜ ---
+            function gameLoop(now) {
+                animationFrameId = requestAnimationFrame(gameLoop);
+
+                if (gameState === STATES.PLAYING) {
+                    const interval = SPEEDS[speedSetting] || SPEEDS.classic;
+                    if (now - lastTickTime >= interval) {
+                        lastTickTime = now;
+                        update(now);
+                    }
+                }
+                draw(now);
+            }
+
+            // --- OLAY DİNLEYİCİLERİ (KLAVYE, SWIPE, BUTONLAR) ---
+            window.addEventListener('keydown', (e) => {
+                const key = e.key;
+                if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', ' '].includes(key)) {
+                    e.preventDefault();
+                }
+
+                if (key === 'ArrowUp' || key === 'w' || key === 'W') queueDirection('UP');
+                else if (key === 'ArrowDown' || key === 's' || key === 'S') queueDirection('DOWN');
+                else if (key === 'ArrowLeft' || key === 'a' || key === 'A') queueDirection('LEFT');
+                else if (key === 'ArrowRight' || key === 'd' || key === 'D') queueDirection('RIGHT');
+                else if (key === ' ' || key === 'p' || key === 'P') togglePause();
+                else if (key === 'Enter') {
+                    if (gameState !== STATES.PLAYING) startOrResumeGame();
+                }
+            });
+
+            // Tuval Üzerinde Kaydırma (Swipe) Desteği
+            let touchStartX = 0;
+            let touchStartY = 0;
+
+            canvasContainer.addEventListener('touchstart', (e) => {
+                if (e.touches.length === 1) {
+                    touchStartX = e.touches[0].clientX;
+                    touchStartY = e.touches[0].clientY;
+                }
+            }, { passive: true });
+
+            canvasContainer.addEventListener('touchend', (e) => {
+                if (e.changedTouches.length === 1) {
+                    const dx = e.changedTouches[0].clientX - touchStartX;
+                    const dy = e.changedTouches[0].clientY - touchStartY;
+                    const absX = Math.abs(dx);
+                    const absY = Math.abs(dy);
+
+                    if (Math.max(absX, absY) > 22) {
+                        if (absX > absY) {
+                            queueDirection(dx > 0 ? 'RIGHT' : 'LEFT');
+                        } else {
+                            queueDirection(dy > 0 ? 'DOWN' : 'UP');
+                        }
+                    }
+                }
+            }, { passive: true });
+
+            // Ana Menü / Duraklat / Tekrar Oyna Butonu
+            primaryActionBtn.addEventListener('click', startOrResumeGame);
+            pauseBtn.addEventListener('click', togglePause);
+
+            // Tema Değiştirme
+            themeBtn.addEventListener('click', () => {
+                SFX.click();
+                applyTheme(currentTheme === 'nokia' ? 'arcade' : 'nokia');
+            });
+
+            // Ses Aç/Kapat
+            soundBtn.addEventListener('click', () => {
+                soundEnabled = !soundEnabled;
+                soundBtn.textContent = soundEnabled ? 'SES: AÇIK' : 'SES: KAPALI';
+                if (soundEnabled) SFX.click();
+            });
+
+            // Hız Seçenekleri
+            speedButtons.forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    SFX.click();
+                    speedButtons.forEach((b) => b.classList.remove('selected'));
+                    btn.classList.add('selected');
+                    speedSetting = btn.getAttribute('data-speed');
+                });
+            });
+
+            // Duvar Modu Seçenekleri
+            wallButtons.forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    SFX.click();
+                    wallButtons.forEach((b) => b.classList.remove('selected'));
+                    btn.classList.add('selected');
+                    wallMode = btn.getAttribute('data-wall');
+                    draw();
+                });
+            });
+
+            window.addEventListener('resize', resizeCanvas);
+
+            // --- BAŞLATMA ---
+            window.onload = function () {
+                loadSavedData();
+                resetGame();
+                resizeCanvas();
+                setState(STATES.MENU);
+                animationFrameId = requestAnimationFrame(gameLoop);
+            };
+        })();
+    </script>
+</body>
+</html>
